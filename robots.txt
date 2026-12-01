@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tjatmbtm-rgb.github.io/crime-news/sitemap.xml

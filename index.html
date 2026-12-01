@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>事件・事故ニュース速報｜全国の犯罪・交通事故・火災・詐欺まとめ</title>
+<meta name="description" content="全国の事件・犯罪、交通事故、火災・労災、詐欺・サイバー、裁判・捜査の最新ニュースをカテゴリ別にまとめた速報サイト。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tjatmbtm-rgb.github.io/crime-news/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="事件・事故ニュース速報｜全国の犯罪・交通事故・火災・詐欺まとめ">
+<meta property="og:description" content="全国の事件・犯罪、交通事故、火災・労災、詐欺・サイバー、裁判・捜査の最新ニュースをカテゴリ別にまとめた速報サイト。">
+<meta property="og:url" content="https://tjatmbtm-rgb.github.io/crime-news/">
+<meta property="og:site_name" content="事件・事故ニュース">
+<meta property="og:locale" content="ja_JP">
+<style>
+:root{
+  --bg:#f4f5f7; --paper:#ffffff; --ink:#111827; --ink-2:#4b5563; --ink-3:#8b929d;
+  --line:#e4e7eb; --line-2:#eef0f3;
+  --accent:#d92b3a; --brand:#111827;
+  --cat-jiken:#d92b3a; --cat-jiko:#2563eb; --cat-kasai:#ea580c; --cat-sagi:#7c3aed; --cat-saiban:#0f766e;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:inherit}
+h1,h2,p{margin:0}
+img{max-width:100%}
+
+/* ---------- sticky header ---------- */
+.site-header{
+  position:sticky; top:0; z-index:30; background:var(--paper);
+  border-bottom:1px solid var(--line);
+  padding-top:var(--safe-t);
+  box-shadow:0 1px 4px rgba(17,24,39,.05);
+}
+.site-header::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--accent);
+}
+.hwrap{display:flex; align-items:center; gap:9px; padding:9px 12px 7px}
+.brand{display:flex; align-items:center; gap:6px; min-width:0; flex:0 0 auto}
+.flash{
+  font-size:9px; font-weight:800; letter-spacing:.06em; color:#fff; background:var(--accent);
+  padding:2px 4px; border-radius:3px; line-height:1.2; flex:0 0 auto;
+}
+.brand h1{
+  font-size:15.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+}
+.search{position:relative; flex:1 1 auto; min-width:0; display:flex; align-items:center}
+.search input{
+  width:100%; height:31px; border-radius:8px; border:1px solid var(--line);
+  background:#f3f4f6; color:var(--ink); font-size:12.5px; padding:0 24px 0 27px; outline:none;
+  -webkit-appearance:none; appearance:none;
+}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:#9aa1ab}
+.search input:focus{background:#fff; border-color:#c3c9d2}
+.search .ico{
+  position:absolute; left:8px; font-size:12.5px; color:#8b929d; pointer-events:none;
+  line-height:1;
+}
+.search .clear{
+  position:absolute; right:4px; width:20px; height:20px; border-radius:50%;
+  display:none; align-items:center; justify-content:center;
+  font-size:11px; color:#6b7280; background:#e4e7eb;
+}
+.search.has-value .clear{display:flex}
+
+/* tabs */
+.tabs-wrap{position:relative}
+.tabs-wrap::after{
+  content:""; position:absolute; right:0; top:0; bottom:0; width:22px; pointer-events:none;
+  background:linear-gradient(90deg, rgba(255,255,255,0), #fff 72%);
+}
+.tabs{
+  display:flex; align-items:stretch; overflow-x:auto; padding:0 6px;
+  scrollbar-width:none; -ms-overflow-style:none; scroll-behavior:smooth;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto; position:relative; height:36px; padding:0 9px;
+  font-size:12.5px; font-weight:600; color:#737b87; white-space:nowrap;
+  display:inline-flex; align-items:center; gap:4px;
+}
+.tab .n{font-size:10px; font-weight:700; color:#a2a8b2; font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{color:var(--ink); font-weight:800}
+.tab[aria-selected="true"] .n{color:var(--accent)}
+.tab[aria-selected="true"]::after{
+  content:""; position:absolute; left:7px; right:7px; bottom:0; height:2.5px;
+  background:var(--accent); border-radius:2px 2px 0 0;
+}
+
+/* ---------- sub bar ---------- */
+.subbar{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:6px 14px; background:var(--bg); border-bottom:1px solid var(--line-2);
+  font-size:11px; color:var(--ink-3); font-variant-numeric:tabular-nums;
+}
+.subbar .reset{
+  font-size:11px; font-weight:700; color:#0f766e; text-decoration:underline;
+  text-underline-offset:2px; white-space:nowrap;
+}
+
+/* ---------- compact list ---------- */
+main{padding:0 0 var(--safe-b)}
+#list{list-style:none; margin:0; padding:0; background:var(--paper)}
+.item{border-bottom:1px solid var(--line-2)}
+.row{
+  display:block; width:100%; text-align:left; padding:8px 14px 9px; position:relative;
+  background:var(--paper);
+}
+.row:active{background:#f2f3f5}
+.row:focus{outline:none}
+.row:focus-visible{outline:2px solid #0f766e; outline-offset:-2px}
+.meta{
+  display:flex; align-items:center; gap:6px; font-size:10.5px; color:var(--ink-3);
+  line-height:1.35; margin-bottom:3px; min-width:0;
+}
+.tag{
+  font-size:10px; font-weight:800; letter-spacing:.02em; color:#fff;
+  background:var(--cat-color); padding:1px 5px; border-radius:3px; line-height:1.45;
+  white-space:nowrap; flex:0 0 auto;
+}
+.area{font-size:10px; color:var(--ink-3); white-space:nowrap; flex:0 0 auto}
+.src{
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:38%;
+  font-weight:600; color:#5f6874;
+}
+.new{
+  font-size:8.5px; font-weight:800; letter-spacing:.06em; color:#fff; background:var(--accent);
+  padding:1px 3.5px; border-radius:2px; line-height:1.5; flex:0 0 auto;
+}
+.time{margin-left:auto; white-space:nowrap; flex:0 0 auto; font-variant-numeric:tabular-nums}
+.head{
+  font-size:14.5px; font-weight:700; line-height:1.45; letter-spacing:.002em; color:#0f1319;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  word-break:break-word; overflow-wrap:anywhere;
+}
+
+/* empty */
+.empty{
+  margin:16px 12px; padding:26px 16px; text-align:center; color:var(--ink-3); font-size:12.5px;
+  background:var(--paper); border:1px dashed #d8dce2; border-radius:12px;
+}
+.empty strong{display:block; color:var(--ink); font-size:13.5px; margin-bottom:3px}
+
+/* ---------- footer ---------- */
+.site-footer{
+  padding:14px 14px calc(20px + var(--safe-b));
+  background:var(--paper); border-top:1px solid var(--line);
+  font-size:11px; line-height:1.7; color:var(--ink-3);
+}
+.site-footer b{color:var(--ink-2)}
+.site-footer p+p{margin-top:6px}
+
+/* ---------- detail sheet ---------- */
+.sheet-backdrop{
+  position:fixed; inset:0; background:rgba(17,24,39,.42); z-index:40;
+  opacity:0; pointer-events:none; transition:opacity .18s ease;
+}
+.sheet-backdrop.open{opacity:1; pointer-events:auto}
+.sheet{
+  position:fixed; left:0; right:0; bottom:0; z-index:41;
+  background:#fff; border-radius:16px 16px 0 0;
+  max-height:86vh; display:flex; flex-direction:column;
+  transform:translateY(102%); transition:transform .24s cubic-bezier(.22,.8,.3,1);
+  box-shadow:0 -6px 26px rgba(17,24,39,.22);
+}
+.sheet.open{transform:translateY(0)}
+.grab{position:absolute; top:6px; left:50%; transform:translateX(-50%); width:34px; height:4px; border-radius:2px; background:#d8dce2}
+.sheet-head{
+  padding:12px 14px 8px; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between; gap:8px; flex:0 0 auto;
+}
+.sheet-head .kicker{font-size:11px; font-weight:700; color:var(--ink-3); letter-spacing:.04em}
+.close{
+  width:30px; height:30px; border-radius:50%; background:#f1f3f6; color:#4b5563;
+  font-size:15px; display:flex; align-items:center; justify-content:center;
+}
+.sheet-body{padding:13px 16px calc(18px + var(--safe-b)); overflow-y:auto; -webkit-overflow-scrolling:touch}
+.sheet-meta{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:7px}
+.sheet-meta .time{margin-left:0; font-size:10.5px}
+.sheet h2{font-size:17.5px; line-height:1.42; font-weight:800; letter-spacing:-.005em; margin:0 0 9px; overflow-wrap:anywhere}
+.source-line{font-size:11.5px; color:var(--ink-3); margin:0 0 12px; display:flex; flex-wrap:wrap; gap:8px}
+.source-line b{color:var(--ink-2)}
+.summary-label{font-size:10.5px; font-weight:700; color:var(--ink-3); letter-spacing:.06em; margin:0 0 3px}
+.summary{font-size:14px; line-height:1.85; color:#1f2530; margin:0 0 16px; overflow-wrap:anywhere}
+.cta{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  height:46px; border-radius:10px; background:var(--brand); color:#fff;
+  font-size:14px; font-weight:700; text-decoration:none;
+}
+.cta:active{opacity:.85}
+.note{margin:9px 0 0; font-size:11px; color:var(--ink-3); line-height:1.6}
+
+@media (min-width:560px){
+  .site-header .hwrap,.tabs,.subbar{max-width:560px; margin-left:auto; margin-right:auto}
+  main,#list,.site-footer{max-width:560px; margin-left:auto; margin-right:auto}
+  #list,.site-footer{width:100%}
+  body{background:#eceef1}
+  .item:last-child,#list{border-radius:0 0 10px 10px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="hwrap">
+    <div class="brand">
+      <span class="flash" aria-hidden="true">速報</span>
+      <h1>事件・事故ニュース</h1>
+    </div>
+    <div class="search" id="search-wrap">
+      <span class="ico" aria-hidden="true">⌕</span>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search"
+             placeholder="検索" aria-label="キーワードでニュースを絞り込む">
+      <button class="clear" id="search-clear" type="button" aria-label="検索キーワードを消す">✕</button>
+    </div>
+  </div>
+  <div class="tabs-wrap">
+    <nav class="tabs" id="cat-pills" role="tablist" aria-label="カテゴリ"></nav>
+  </div>
+</header>
+
+<div class="subbar">
+  <span id="subinfo" aria-live="polite">12/1 22:29 更新 ・ 全30件</span>
+  <button class="reset" id="reset" type="button" hidden>条件をクリア</button>
+</div>
+
+<main>
+  <ul id="list"></ul>
+  <div class="empty" id="empty" hidden>
+    <strong>該当するニュースがありません</strong>
+    キーワードやカテゴリを変えてみてください。
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p><b>本サイトについて</b><br>
+  公開ニュースから事件・犯罪・交通事故・火災・労災・詐欺・サイバー犯罪・裁判に関する記事を集め、見出しと要約を掲載しています。著作権は各配信元に帰属します。全文は「情報元へリンク」からご確認ください。</p>
+  <p><b>出典</b>：CBCテレビ・NHKニュース・STVニュース・テレビ山梨・山陽放送・時事ドットコム・朝日新聞デジタル・熊本放送・熊本県民テレビ・福島中央テレビ・群馬テレビ・読売テレビ・関西テレビ</p>
+  <p>最終更新：2026年12月1日 22:29（JST）／要約は配信元記事の本文冒頭に基づきます。</p>
+</footer>
+
+<div class="sheet-backdrop" id="backdrop"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <span class="kicker" id="sheet-kind">記事詳細</span>
+    <button class="close" type="button" aria-label="詳細を閉じる">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div class="sheet-meta">
+      <span class="tag" id="sheet-badge">事件・犯罪</span>
+      <span class="area" id="sheet-area">東海</span>
+      <time class="time" id="sheet-time"></time>
+    </div>
+    <h2 id="sheet-title"></h2>
+    <p class="source-line"><span>配信元 <b id="sheet-source"></b></span></p>
+    <p class="summary-label">要約（配信元記事の本文冒頭より）</p>
+    <p class="summary" id="sheet-summary"></p>
+    <a class="cta" id="sheet-link" href="#" target="_blank" rel="noopener noreferrer">情報元へリンク ↗</a>
+    <p class="note">記事の全文・写真・続報は配信元のページでご確認ください。時間は配信元の公開日時（日本時間）です。</p>
+  </div>
+</section>
+
+<script>window.__DATA__ = {"generated_at": "2026-12-01T22:29:40+09:00", "window_hours": 54, "count": 30, "articles": [{"title": "軽乗用車が土手から転落、90代女性死亡　母娘で乗車　福岡・上毛町", "category": "交通事故", "area": "九州・沖縄", "area_hint": "福岡県", "source": "朝日新聞デジタル", "url": "http://www.asahi.com/articles/ASVD1416PVD1TLVB007M.html?ref=rss", "published": "2026-12-01T21:30:00+09:00", "summary": "1日午後3時20分ごろ、福岡県上毛町（こうげまち）上唐原の町道で「車が土手に転落している」と通行人から119番通報があった。", "has_body": true}, {"title": "２２歳女性殺害疑い、男を逮捕　元交際相手、容疑認める―千葉県警", "category": "事件・犯罪", "area": "関東", "area_hint": "千葉", "source": "時事ドットコム", "url": "https://www.jiji.com/jc/article?k=2026120100684&g=soc", "published": "2026-12-01T21:24:00+09:00", "summary": "千葉市緑区のアパートで元交際相手の会社員女性（２２）を絞殺したとして、千葉県警は１日、自称契約社員の富田雄輝容疑者（３６）＝同県市原市姉崎＝を殺人容疑で逮捕した。", "has_body": true}, {"title": "相次ぐリチウムイオン電池による火災　大阪市では消防署での回収開始　京都市での火災原因で「電気機器」がたばこなどを上回る可能性　「ホットカーペットの上に置くのは避けて」冬ならでは注意点を専門家が解説(関西テレビ)", "category": "火災・労災", "area": "関西", "area_hint": "京都", "source": "関西テレビ", "url": "https://news.yahoo.co.jp/articles/85a30037f424ce5d78d1a4669dbb0b1e83861e8c", "published": "2026-12-01T21:22:01+09:00", "summary": "相次ぐ、リチウムイオン電池による出火事案。電動アシスト自転車に乗っていた人が転倒し、荷物を取ろうとすると、自転車から炎が。", "has_body": true}, {"title": "奈良市課長を収賄容疑で逮捕　修繕工事めぐり20万円受け取ったか", "category": "詐欺・サイバー", "area": "関西", "area_hint": "奈良", "source": "朝日新聞デジタル", "url": "http://www.asahi.com/articles/ASVD141N9VD1POMB00MM.html?ref=rss", "published": "2026-12-01T21:21:34+09:00", "summary": "奈良市環境清美工場の施設修繕工事をめぐり、県内の土木建設業者の現場責任者から現金20万円を受け取ったとして、奈良県警は1日、同市工場整備課長の森勇夫容疑者（53）=奈良県天理市=を収賄の疑いで逮捕し……", "has_body": true}, {"title": "80代くらいの女性2人がそれぞれ死亡と重体　軽ワンボックス車で移動中、ワンボックス車と正面衝突　愛知・豊根村の国道151号　起伏多い山道(CBCテレビ)", "category": "交通事故", "area": "東海", "area_hint": "豊根", "source": "CBCテレビ", "url": "https://news.yahoo.co.jp/articles/fa3fd0efbf7e7fad38f1c757c0c97ff3871f01e4", "published": "2026-12-01T21:04:13+09:00", "summary": "愛知県豊根村で軽ワンボックス車とワンボックス車が正面衝突し、軽ワンボックス車に乗っていた80代くらいの女性2人がそれぞれ死亡と重体です。", "has_body": true}, {"title": "ニセ警察官詐欺　群馬・桐生市３０代男性が１３３０万円被害(群馬テレビ)", "category": "詐欺・サイバー", "area": "全国・不明", "area_hint": "", "source": "群馬テレビ", "url": "https://news.yahoo.co.jp/articles/1712c93ae12695a309a9c9b73d2dc8f72b78e7b7", "published": "2026-12-01T20:32:21+09:00", "summary": "桐生市に住む３０代の男性が警察官などを名乗る人物からのうその電話を信じ、１３３０万円をだまし取られました。", "has_body": true}, {"title": "小学校教諭に児童ポルノを提供容疑、当時高校生を書類送検　対策は？", "category": "裁判・捜査", "area": "関東", "area_hint": "埼玉県", "source": "朝日新聞デジタル", "url": "http://www.asahi.com/articles/ASVD12SM8VD1UTNB014M.html?ref=rss", "published": "2026-12-01T20:01:07+09:00", "summary": "着替え中の小学生男児を盗撮したとして、埼玉県警は1日、東京都足立区立小学校教諭の男（26）を性的姿態撮影等処罰法違反と児童買春・児童ポルノ禁止法違反（製造）の疑いで再逮捕し、発表した。", "has_body": true}, {"title": "スーパーの駐車場で事故　歩行者の高齢女性が意識不明の重体【岡山】(RSK山陽放送)", "category": "交通事故", "area": "中国・四国", "area_hint": "倉敷", "source": "山陽放送", "url": "https://news.yahoo.co.jp/articles/73e8bb9c17833b28e5da3395299d00acd44469b4", "published": "2026-12-01T20:00:34+09:00", "summary": "きょう（1日）午前11時10分ごろ、浅口市金光町占見新田のスーパーマーケットの駐車場で、歩いていた女性と後退してきた軽乗用車が接触しました。", "has_body": true}, {"title": "祖父母殺害の罪、被告の少年「他に選択肢なかった」　名古屋地裁支部", "category": "裁判・捜査", "area": "東海", "area_hint": "名古屋", "source": "朝日新聞デジタル", "url": "http://www.asahi.com/articles/ASVD12PZJVD1OIPE012M.html?ref=rss", "published": "2026-12-01T20:00:00+09:00", "summary": "愛知県田原市の自宅で2025年5月、祖父母を殺害したとして、殺人罪に問われた事件当時16歳の無職少年の裁判員裁判の第2回公判が1日、名古屋地裁岡崎支部であった。", "has_body": true}, {"title": "「強盗に襲われた」と通報→「嘘をついた」　虚偽通報の50代男性に科料9000円の略式命令　熊本区検(RKK熊本放送)", "category": "裁判・捜査", "area": "九州・沖縄", "area_hint": "熊本", "source": "熊本放送", "url": "https://news.yahoo.co.jp/articles/03a972dd9613673018479e17957f06f98621fbf5", "published": "2026-12-01T19:59:12+09:00", "summary": "「強盗の被害に遭った」とうその通報をしたとして書類送検された男性に対し、熊本簡易裁判所は科料の略式命令を出しました。", "has_body": true}, {"title": "また左後ろタイヤ外れる　走行中に違和感…減速するとタイヤ脱落　路肩を10数メートル転がる　札幌市(STVニュース北海道)", "category": "交通事故", "area": "北海道・東北", "area_hint": "札幌", "source": "STVニュース", "url": "https://news.yahoo.co.jp/articles/f72ca2ef7625cf19747cea226ada3bc310a698cf", "published": "2026-12-01T19:58:00+09:00", "summary": "札幌市白石区東米里の道道で2026年12月1日、軽乗用車の左後ろタイヤが外れる事故がありました。", "has_body": true}, {"title": "徳島 阿波市の前市長を再逮捕 1800万円余詐取か", "category": "詐欺・サイバー", "area": "中国・四国", "area_hint": "徳島", "source": "NHKニュース", "url": "https://news.web.nhk/newsweb/na/nd-20261201de84645", "published": "2026-12-01T19:52:00+09:00", "summary": "徳島県阿波市の前の市長が、5年前から繰り返し市の事業で業者が工事を施工したように装い、市からあわせて1800万円あまりをだまし取ったとして詐欺の疑いで再逮捕されました。", "has_body": true}, {"title": "信号機が根元から折れ道路ふさぐ トラックによる“当て逃げ”か 付近でも複数の通報 名古屋･港区(CBCテレビ)", "category": "交通事故", "area": "東海", "area_hint": "名古屋", "source": "CBCテレビ", "url": "https://news.yahoo.co.jp/articles/59e35491b2ef52eb3be75092c65979bc379d3211", "published": "2026-12-01T19:40:28+09:00", "summary": "名古屋市港区で、トラックが信号機などに衝突したまま逃げる、“当て逃げ”事件が相次ぎました。", "has_body": true}, {"title": "馬喰町駅 突き落とし殺人事件 15分ホームうろつき相手探したか", "category": "事件・犯罪", "area": "関東", "area_hint": "馬喰町", "source": "NHKニュース", "url": "https://news.web.nhk/newsweb/na/nd-20261201de84633", "published": "2026-12-01T19:33:31+09:00", "summary": "11月30日の夜、東京 中央区のJR馬喰町駅で女性がホームから突き落とされて死亡した事件で、亡くなったのは千葉県に住む19歳の大学生と確認されました。", "has_body": true}, {"title": "【速報】コロナ禍で国の『事業再構築補助金』1億円だまし取った疑い　会社経営の男（52）を逮捕　大阪地検特捜部(読売テレビ)", "category": "詐欺・サイバー", "area": "全国・不明", "area_hint": "", "source": "読売テレビ", "url": "https://news.yahoo.co.jp/articles/f7379a90426160e0dfb861426b7b4733d6651e18", "published": "2026-12-01T19:28:00+09:00", "summary": "コロナ禍で影響を受けた中小企業の事業転換や設備投資などを支援する国の『事業再構築補助金』約1億円をだまし取ったとして、大阪地検特捜部は1日、プラスチックフィルム加工業の男を、詐欺の疑いで逮捕しました。", "has_body": true}, {"title": "薪ストーブ周辺の燃え方が激しく　不在の旧神社から未明に出火　3時間燃え続けるも…けが人なし　釧路市(STVニュース北海道)", "category": "火災・労災", "area": "北海道・東北", "area_hint": "釧路", "source": "STVニュース", "url": "https://news.yahoo.co.jp/articles/dd5c49eae386eb79c44f663d060be6e47ac737fd", "published": "2026-12-01T19:28:00+09:00", "summary": "北海道釧路市興津3丁目で深夜に発生した火事は、建物内に設置された薪ストーブ周辺の燃え方が激しいことが、警察への取材でわかりました。", "has_body": true}, {"title": "「口座が詐欺に利用」うその電話信じる　70代女性が約1億8000万円被害　警察官かたる詐欺(福島中央テレビ)", "category": "詐欺・サイバー", "area": "北海道・東北", "area_hint": "福島", "source": "福島中央テレビ", "url": "https://news.yahoo.co.jp/articles/82401454ca43cff9105c2aeb14ee089a93e0522a", "published": "2026-12-01T19:28:00+09:00", "summary": "警察官を名乗る人物からのうその話を信じ、福島市に住む70代の女性が時価約1億8000万円分の金をだまし取られる被害にあいました。", "has_body": true}, {"title": "運転免許の失効に気づかず7か月間自衛隊車両を無免許運転 陸自隊員を停職16日(ＫＫＴ熊本県民テレビ)", "category": "交通事故", "area": "九州・沖縄", "area_hint": "熊本", "source": "熊本県民テレビ", "url": "https://news.yahoo.co.jp/articles/7462e7a8b6ec953b3aa30d27d144a745bf6e7283", "published": "2026-12-01T19:18:00+09:00", "summary": "運転免許の失効に気づかず、約7か月間自衛隊車両を無免許運転していたとして、陸上自衛隊高遊原分屯地の隊員が停職16日の懲戒処分を受けました。", "has_body": true}, {"title": "タグボートの男性乗組員（60）が指を切断する重傷　ロープと係留柱に挟まれる【水島海上保安部】(RSK山陽放送)", "category": "火災・労災", "area": "中国・四国", "area_hint": "水島", "source": "山陽放送", "url": "https://news.yahoo.co.jp/articles/beac0664402ba867e97130939b2179377e656794", "published": "2026-12-01T19:17:12+09:00", "summary": "■乗組員の男性が重傷 きょう（1日）午後、岡山県倉敷市の水島港内でタグボートの乗組員の男性が指を切断する大けがをしました。", "has_body": true}, {"title": "女性介護士殺害事件 義理の息子を殺人の罪で起訴 ｢話をして帰った｣と否認(ＫＫＴ熊本県民テレビ)", "category": "裁判・捜査", "area": "九州・沖縄", "area_hint": "熊本", "source": "熊本県民テレビ", "url": "https://news.yahoo.co.jp/articles/d77060d98b8d93bf253abed22684499075c98880", "published": "2026-12-01T19:17:00+09:00", "summary": "今年3月、熊本市南の住宅で介護士の女性を殺害したとして逮捕されていた義理の息子が1日、殺人の罪で起訴されました。", "has_body": true}, {"title": "名古屋･今池の風俗店事務所に押し入る…店員を工具で殴り現金41万円を奪ったか 21歳会社員の男ら3人を逮捕 “トクリュウ”による犯行か 千種区(CBCテレビ)", "category": "事件・犯罪", "area": "東海", "area_hint": "名古屋", "source": "CBCテレビ", "url": "https://news.yahoo.co.jp/articles/25bb877a3a6d7728856fbabf36db82f77be039bc", "published": "2026-12-01T19:14:13+09:00", "summary": "名古屋市千種区の事務所に押し入り、現金41万円を奪ったとして3人が逮捕されました。", "has_body": true}, {"title": "遊漁船が沈没 乗客7人が骨折などの事故で船長ら2人を書類送検 SNS見て見張りおろそかに… 三重・鳥羽市(CBCテレビ)", "category": "裁判・捜査", "area": "東海", "area_hint": "鳥羽", "source": "CBCテレビ", "url": "https://news.yahoo.co.jp/articles/efe75b646c01f6e4b95acc64d20739722cfd1e26", "published": "2026-12-01T19:10:26+09:00", "summary": "去年3月、三重県鳥羽市の沖合で遊漁船が岩に乗り上げて沈没し、乗客10人がけがをした事故で、船長ら2人が書類送検されました。", "has_body": true}, {"title": "｢女性への好意がゆがんた感情に｣高校の職員トイレで盗撮した疑いの講師を懲戒免職 熊本県教委(ＫＫＴ熊本県民テレビ)", "category": "事件・犯罪", "area": "九州・沖縄", "area_hint": "熊本", "source": "熊本県民テレビ", "url": "https://news.yahoo.co.jp/articles/4626b0829c6e080151818ab4dc305f46bba0b25e", "published": "2026-12-01T19:09:00+09:00", "summary": "高校の女性職員用トイレで盗撮をしたなどとして、熊本県教育委員会は男の講師を懲戒免職処分としました。", "has_body": true}, {"title": "母親の遺体を放置し年金など不正受給　女に実刑判決　いわき市・福島(福島中央テレビ)", "category": "詐欺・サイバー", "area": "北海道・東北", "area_hint": "いわき", "source": "福島中央テレビ", "url": "https://news.yahoo.co.jp/articles/0aa2df5d04500ba6d4a14279b847544614cd8aaa", "published": "2026-12-01T19:05:00+09:00", "summary": "死亡した母親の遺体を遺棄し、年金などをだまし取った いわき市の女に拘禁刑3年の実刑判決が言い渡されました。", "has_body": true}, {"title": "男子中学生が学習用タブレットで女子生徒の着替えを盗撮し動画を共有 熊本市(ＫＫＴ熊本県民テレビ)", "category": "事件・犯罪", "area": "九州・沖縄", "area_hint": "熊本", "source": "熊本県民テレビ", "url": "https://news.yahoo.co.jp/articles/a18069f77fc1eefcc9e53290694adb71d9e84d0a", "published": "2026-12-01T19:02:00+09:00", "summary": "熊本市の中学校で、男子生徒が学習用のタブレットで女子生徒の着替えを盗撮し、動画を共有していたことがわかりました。", "has_body": true}, {"title": "日産 ケリー元代表取締役 大半無罪 一部有罪の判決 確定へ", "category": "裁判・捜査", "area": "全国・不明", "area_hint": "", "source": "NHKニュース", "url": "https://news.web.nhk/newsweb/na/nd-20261201de84515", "published": "2026-12-01T18:49:00+09:00", "summary": "日産自動車のケリー元代表取締役が、ゴーン元会長の報酬を有価証券報告書に少なく記載した罪で起訴された裁判で、最高裁判所は元代表取締役と検察双方の上告を退ける決定をしました。", "has_body": true}, {"title": "宮城 山中に2人の遺体 身元不明の女性 所持品見つからず", "category": "事件・犯罪", "area": "北海道・東北", "area_hint": "宮城", "source": "NHKニュース", "url": "https://news.web.nhk/newsweb/na/nd-20261201de84545", "published": "2026-12-01T18:40:17+09:00", "summary": "宮城県の山中で、横浜市の女子高校生ら2人が遺体で見つかった事件で、このうち身元が分かっていない10代から20代とみられる女性は死後数か月がたっていて、周辺から身元につながる所持品も見つかっていないこと…", "has_body": true}, {"title": "行方不明の中学生いまだ手がかり見つからず　自宅周辺の川をボートで捜索　郡山市・福島(福島中央テレビ)", "category": "事件・犯罪", "area": "北海道・東北", "area_hint": "郡山", "source": "福島中央テレビ", "url": "https://news.yahoo.co.jp/articles/fd52c0131339c6227d73893d27ba671b61ad2194", "published": "2026-12-01T18:39:00+09:00", "summary": "郡山市に住む男子中学生が行方不明になってから1日で11日目です。警察が捜索を行っていますが、手がかりは見つかっていません。", "has_body": true}, {"title": "マグボトルや食料品など9点（販売価格合計9191円）万引きした容疑　75歳無職の男現行犯逮捕　福島(福島中央テレビ)", "category": "事件・犯罪", "area": "北海道・東北", "area_hint": "福島", "source": "福島中央テレビ", "url": "https://news.yahoo.co.jp/articles/96eacbe370d980541bdb60e1b07c989f8aa6b036", "published": "2026-12-01T18:35:00+09:00", "summary": "福島市内のスーパーで、マグボトルなど9点を万引きしたとして、75歳の男が現行犯逮捕されました。", "has_body": true}, {"title": "【速報】バイク転倒し出火…付近の山に延焼中 国道を通行規制し消火活動続く 山梨・丹波山村(YBS山梨放送)", "category": "火災・労災", "area": "全国・不明", "area_hint": "", "source": "テレビ山梨", "url": "https://news.yahoo.co.jp/articles/9259efe6ce2e3b70cc6cc011b4cafbceafea1280", "published": "2026-12-01T15:40:00+09:00", "summary": "上野原警察署によりますと、1日午後2時ごろ、丹波山村の国道でオートバイが単独で転倒し、車両から出火しました。", "has_body": true}]};</script>
+<script>
+const DATA = window.__DATA__;
+
+const CAT_COLORS = {
+  "事件・犯罪":"var(--cat-jiken)",
+  "交通事故":"var(--cat-jiko)",
+  "火災・労災":"var(--cat-kasai)",
+  "詐欺・サイバー":"var(--cat-sagi)",
+  "裁判・捜査":"var(--cat-saiban)"
+};
+const CAT_ORDER = ["事件・犯罪","交通事故","火災・労災","詐欺・サイバー","裁判・捜査"];
+const AREA_LABEL = { "全国・不明":"全国" };
+const state = {cat:"すべて", q:""};
+
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,"0");
+const fmtTime = iso => {
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+const fmtUpdated = iso => {
+  const d = new Date(iso);
+  return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+const areaLabel = a => AREA_LABEL[a] || a;
+const norm = s => (s||"").toLowerCase().replace(/[\s\u3000]/g,"");
+
+const articles = DATA.articles.slice().sort((a,b)=> new Date(b.published) - new Date(a.published));
+const newest3 = new Set(articles.slice(0,3).map(a=>a.url));
+
+const catCount = c => c==="すべて" ? articles.length : articles.filter(a=>a.category===c).length;
+
+function buildTabs(){
+  const wrap = $("#cat-pills");
+  const cats = ["すべて", ...Array.from(new Set(articles.map(a=>a.category)))
+    .sort((x,y)=> CAT_ORDER.indexOf(x) - CAT_ORDER.indexOf(y))];
+  wrap.innerHTML = "";
+  cats.forEach(c=>{
+    const b = document.createElement("button");
+    b.className = "tab"; b.type = "button";
+    b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", String(state.cat===c));
+    b.dataset.cat = c;
+    const label = document.createElement("span"); label.textContent = c; b.appendChild(label);
+    const n = document.createElement("span"); n.className="n"; n.textContent = catCount(c);
+    b.appendChild(n);
+    b.addEventListener("click", ()=>{ state.cat = c; syncTabs(); render(); });
+    wrap.appendChild(b);
+  });
+}
+
+function syncTabs(){
+  document.querySelectorAll("#cat-pills .tab").forEach(b=>{
+    const on = b.dataset.cat===state.cat;
+    b.setAttribute("aria-selected", String(on));
+    if(on && b.scrollIntoView) b.scrollIntoView({block:"nearest", inline:"nearest"});
+  });
+}
+
+function match(a){
+  if(state.cat !== "すべて" && a.category !== state.cat) return false;
+  const q = norm(state.q);
+  if(q){
+    const hay = norm([a.title,a.summary,a.area,a.source,a.category].join(" "));
+    if(!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function row(a){
+  const li = document.createElement("li"); li.className = "item";
+  const el = document.createElement("article");
+  el.className = "row";
+  el.style.setProperty("--cat-color", CAT_COLORS[a.category] || "#999");
+  el.tabIndex = 0;
+  el.setAttribute("role","button");
+  el.setAttribute("aria-label", `${a.title}（${a.category}）の詳細を開く`);
+
+  const meta = document.createElement("div"); meta.className="meta";
+  const tag = document.createElement("span"); tag.className="tag"; tag.textContent=a.category; meta.appendChild(tag);
+  if(newest3.has(a.url)){
+    const nw = document.createElement("span"); nw.className="new"; nw.textContent="NEW"; meta.appendChild(nw);
+  }
+  const s = document.createElement("span"); s.className="src"; s.textContent=a.source; meta.appendChild(s);
+  const t = document.createElement("time"); t.className="time"; t.dateTime=a.published; t.textContent=fmtTime(a.published);
+  meta.appendChild(t);
+  el.appendChild(meta);
+
+  const h = document.createElement("h2"); h.className="head"; h.textContent = a.title; el.appendChild(h);
+
+  const openDetail = ()=> showSheet(a, el);
+  el.addEventListener("click", openDetail);
+  el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openDetail(); }});
+  li.appendChild(el);
+  return li;
+}
+
+function render(){
+  const list = $("#list");
+  const rows = articles.filter(match);
+  list.innerHTML = "";
+  rows.forEach(a=> list.appendChild(row(a)));
+
+  const filtering = state.cat !== "すべて" || state.q !== "";
+  const info = $("#subinfo");
+  if(filtering){
+    info.textContent = `${rows.length}件を表示 / 全${articles.length}件`;
+  }else{
+    info.textContent = `${fmtTime(DATA.generated_at)} 更新 ・ 全${articles.length}件`;
+  }
+  $("#reset").hidden = !filtering;
+  $("#empty").hidden = rows.length !== 0;
+}
+
+/* ---- detail sheet ---- */
+let lastFocus = null;
+function showSheet(a, trigger){
+  lastFocus = trigger || null;
+  const sheet = $("#sheet");
+  $("#sheet-kind").textContent = "記事詳細";
+  $("#sheet-badge").textContent = a.category;
+  $("#sheet-badge").style.background = CAT_COLORS[a.category] || "#999";
+  const ar = $("#sheet-area");
+  ar.textContent = areaLabel(a.area);
+  ar.hidden = a.area === "全国・不明" || !a.area;
+  $("#sheet-title").textContent = a.title;
+  $("#sheet-source").textContent = a.source;
+  $("#sheet-time").textContent = fmtTime(a.published);
+  $("#sheet-summary").textContent = a.summary;
+  const link = $("#sheet-link");
+  link.href = a.url;
+  link.setAttribute("aria-label", `${a.source}の元記事を開く（新しいタブ）`);
+  $("#backdrop").classList.add("open");
+  sheet.classList.add("open");
+  sheet.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  $(".close").focus({preventScroll:true});
+}
+function hideSheet(){
+  const sheet = $("#sheet");
+  if(!sheet.classList.contains("open")) return;
+  sheet.classList.remove("open");
+  $("#backdrop").classList.remove("open");
+  sheet.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+
+/* ---- search / reset ---- */
+function initSearch(){
+  const input = $("#q"), wrap = $("#search-wrap");
+  input.addEventListener("input", ()=>{
+    state.q = input.value;
+    wrap.classList.toggle("has-value", input.value.length>0);
+    render();
+  });
+  $("#search-clear").addEventListener("click", ()=>{
+    input.value=""; state.q=""; wrap.classList.remove("has-value"); render(); input.focus();
+  });
+  $("#reset").addEventListener("click", ()=>{
+    state.cat="すべて"; state.q="";
+    input.value=""; wrap.classList.remove("has-value");
+    syncTabs(); render();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", ()=>{
+  buildTabs();
+  initSearch();
+  $("#backdrop").addEventListener("click", hideSheet);
+  $(".close").addEventListener("click", hideSheet);
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") hideSheet(); });
+  render();
+});
+</script>
+</body>
+</html>
