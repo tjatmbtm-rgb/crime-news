@@ -266,7 +266,7 @@ main{padding:0 0 var(--safe-b)}
     </div>
     <h2 id="sheet-title"></h2>
     <p class="source-line"><span>配信元 <b id="sheet-source"></b></span></p>
-    <p class="summary-label">概要（配信元RSSのリード文より）</p>
+    <p class="summary-label">要約（配信元記事の本文冒頭より）</p>
     <p class="summary" id="sheet-summary"></p>
     <a class="cta" id="sheet-link" href="#" target="_blank" rel="noopener noreferrer">情報元へリンク ↗</a>
     <p class="note">記事の全文・写真・続報は配信元のページでご確認ください。時間は配信元の公開日時（日本時間）です。</p>
@@ -403,7 +403,7 @@ function showSheet(a, trigger){
   $("#sheet-title").textContent = a.title;
   $("#sheet-source").textContent = a.source;
   $("#sheet-time").textContent = fmtTime(a.published);
-  $("#sheet-summary").textContent = a.summary || "この記事は見出しのみの掲載です。全文は「情報元へリンク」からご確認ください。";
+  $("#sheet-summary").textContent = a.summary;
   const link = $("#sheet-link");
   link.href = a.url;
   link.setAttribute("aria-label", `${a.source}の元記事を開く（新しいタブ）`);
