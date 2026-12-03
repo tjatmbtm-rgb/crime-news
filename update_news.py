@@ -149,12 +149,16 @@ EXCLUDE_WORDS = [
     # 芸能・輸送情報
     "現状報告", "所属事務所", "公式サイト", "ダイヤ乱れ", "運休", "運行見合せ",
     "同調", "芸人", "タレント", "アイドル",
+    # 街・建物の話題
+    "解体", "跡地", "建て替え", "再開発", "竣工",
+    # 生活情報・解説
+    "事故率", "目安", "活用を希望", "予報", "体操",
 ]
 
 # 事件・事故として報じられる記事に必ず現れる語（これがない記事は広報・解説とみなす）
 EVENT_WORDS = [
     "逮捕", "容疑", "判決", "求刑", "起訴", "送検", "死亡", "重体", "重傷",
-    "軽傷", "けが", "被害", "火災", "事故", "事件", "遺体", "逃走", "侵入",
+    "軽傷", "けが", "被害", "火災", "事故", "遺体", "逃走", "侵入",
     "強盗", "殺人", "放火", "詐取", "だまし取", "騙し取", "出火", "全焼",
     "半焼", "追突", "はねられ", "ひき逃げ", "転落", "発砲", "銃撃",
     "切りつけ", "刺され", "暴行", "傷害", "わいせつ", "監禁", "誘拐",
@@ -568,6 +572,21 @@ def select_articles(articles):
         add(a)
 
     # 記事が少ない時間帯は上限を緩めて補充（掲載期間は変えない）
+    if len(chosen) < MAX_ARTICLES:
+        for a in ranked:
+            if len(chosen) >= MAX_ARTICLES:
+                break
+            if a["url"] in used:
+                continue
+            if cat_n[a["category"]] >= CATEGORY_CAPS[a["category"]] + 2:
+                continue
+            if area_n[a["area"]] >= AREA_CAP + 3:
+                continue
+            if src_n[a["source"]] >= SOURCE_CAP + 2:
+                continue
+            add(a)
+
+    # それでも少ないときは上限をさらに緩める（掲載期間は変えない）
     if len(chosen) < MIN_ARTICLES:
         for a in ranked:
             if len(chosen) >= MIN_ARTICLES:
